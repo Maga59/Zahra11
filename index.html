@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 15-летием, Захра!</title>
+    <style>
+        @import url('https://googleapis.com');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #f8f0fc 100%);
+            color: #3a3a3a;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Шапка сайта */
+        header {
+            text-align: center;
+            padding: 80px 20px 65px;
+            background: linear-gradient(120deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            color: #fff;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            box-shadow: 0 10px 30px rgba(255, 154, 158, 0.35);
+            margin-bottom: 60px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 12px rgba(180, 60, 90, 0.2);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 620px;
+            margin: 0 auto;
+            color: #fff;
+            text-shadow: 0 1px 6px rgba(180, 60, 90, 0.15);
+        }
+
+        /* Контейнер таймлайна */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Вертикальная линия по центру */
+        .timeline::before {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background: linear-gradient(to bottom, #ff9a9e, #d4a5ff);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+
+        /* Карточка года */
+        .card {
+            position: relative;
+            width: 46%;
+            background: white;
+            border-radius: 22px;
+            padding: 25px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 25px rgba(212, 165, 255, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255, 154, 158, 0.25);
+        }
+
+        /* Чередование лево / право */
+        .card:nth-child(odd) {
+            left: 0;
+        }
+
+        .card:nth-child(even) {
+            left: 54%;
+        }
+
+        /* Кружок с номером года на линии */
+        .year-badge {
+            position: absolute;
+            top: 25px;
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #d4a5ff 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 12px rgba(255, 154, 158, 0.45);
+            border: 4px solid #fff;
+            z-index: 2;
+        }
+
+        .card:nth-child(odd) .year-badge {
+            right: -64px;
+        }
+
+        .card:nth-child(even) .year-badge {
+            left: -64px;
+        }
+
+        /* Место под фото */
+        .photo-wrapper {
+            width: 100%;
+            height: 280px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            background-color: #fdf2f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .photo-wrapper img {
+            transform: scale(1.03);
+        }
+
+        /* Текст поздравления */
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.55rem;
+            color: #d65a7a;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 0.98rem;
+            color: #555;
+        }
+
+        /* Подвал */
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            color: #9e7b88;
+            font-size: 1rem;
+        }
+
+        /* Адаптация под телефоны */
+        @media screen and (max-width: 768px) {
+            header h1 { font-size: 2.3rem; }
+            .timeline::before { left: 30px; }
+            .card {
+                width: calc(100% - 70px);
+                left: 70px !important;
+            }
+            .card:nth-child(odd) .year-badge,
+            .card:nth-child(even) .year-badge {
+                left: -68px;
+                right: auto;
+            }
+            .photo-wrapper { height: 220px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>С Днём Рождения, Захра!</h1>
+        <p>15 лет тепла, улыбок и волшебства — история о том, как маленькая принцесса выросла в прекрасную девушку.</p>
+    </header>
+
+    <main class="timeline">
+
+        <!-- 1 ГОД -->
+        <div class="card">
+            <div class="year-badge">1 год</div>
+            <div class="photo-wrapper">
+                <img src="AS1.jpg" alt="Захре 1 годик">
+            </div>
+            <h2>Самый первый годик</h2>
+            <p>Первый день рождения нашей маленькой звёздочки! Первые неуверенные шаги, звонкий смех и искреннее удивление от всего вокруг. Пусть эта светлая детская радость всегда живёт в твоём сердце, Захра!</p>
+        </div>
+
+        <!-- 2 ГОДА -->
+        <div class="card">
+            <div class="year-badge">2 года</div>
+            <div class="photo-wrapper">
+                <img src="AS2.jpg" alt="Захре 2 года">
+            </div>
+            <h2>Два года открытий</h2>
+            <p>В два года весь мир кажется огромной доброй сказкой, полной чудес. Желаю, чтобы умение искренне удивляться и радоваться каждому новому дню оставалось с тобой навсегда!</p>
+        </div>
+
+        <!-- 3 ГОДА -->
+        <div class="card">
+            <div class="year-badge">3 года</div>
+            <div class="photo-wrapper">
+                <img src="AS3.jpg" alt="Захре 3 года">
+            </div>
+            <h2>Три года улыбок</h2>
+            <p>Время первых «почему», бантиков и самых ярких фантазий. Пусть в твоей жизни всегда будет место для волшебства, нежности и людей, которые бесконечно любят и оберегают тебя!</p>
+        </div>
+
+        <!-- 4 ГОДА -->
+        <div class="card">
+            <div class="year-badge">4 года</div>
+            <div class="photo-wrapper">
+                <img src="AS4.jpg" alt="Захре 4 года">
+            </div>
+            <h2>Четыре года солнечного света</h2>
+            <p>Столько очарования, энергии и звонкого смеха! Пусть этот внутренний огонёк никогда не угасает, освещая твой путь и согревая всех, кто находится рядом.</p>
+        </div>
+
+        <!-- 5 ЛЕТ -->
+        <div class="card">
+            <div class="year-badge">5 лет</div>
+            <div class="photo-wrapper">
+                <img src="AS5.jpg" alt="Захре 5 лет">
+            </div>
+            <h2>Первый маленький юбилей — 5 лет!</h2>
+            <p>Целая пятёрка! Время весёлых игр, первых подруг и смелых девичьих мечтаний. Пусть любые твои желания сбываются так же легко, как задуваются свечи на праздничном торте!</p>
+        </div>
+
+        <!-- 6 ЛЕТ -->
+        <div class="card">
+            <div class="year-badge">6 лет</div>
+            <div class="photo-wrapper">
+                <img src="AS6.jpg" alt="Захре 6 лет">
+            </div>
+            <h2>Шесть лет вдохновения</h2>
+            <p>На пороге больших перемен и новых горизонтов. Желаю тебе всегда смело шагать вперёд, верить в себя и знать, что ты способна на всё, о чём только мечтаешь!</p>
+        </div>
+
+        <!-- 7 ЛЕТ -->
+        <div class="card">
+            <div class="year-badge">7 лет</div>
+            <div class="photo-wrapper">
+                <img src="AS7.jpg" alt="Захре 7 лет">
+            </div>
+            <h2>Семь лет — время новых дорог</h2>
+            <p>Первый звонок, новые знания и целый мир впереди! Пусть каждый день приносит тебе повод для гордости, вдохновения и самой счастливой улыбки.</p>
+        </div>
+
+        <!-- 8 ЛЕТ -->
+        <div class="card">
+            <div class="year-badge">8 лет</div>
+            <div class="photo-wrapper">
+                <img src="AS8.jpg" alt="Захре 8 лет">
+            </div>
+            <h2>Восемь лет ярких красок</h2>
+            <p>Восьмёрка — знак бесконечности, и пусть счастье, удача, доброта и хорошее настроение в твоей жизни будут именно такими — бесконечными и безграничными!</p>
+        </div>
+
+        <!-- 9 ЛЕТ -->
+        <div class="card">
+            <div class="year-badge">9 лет</div>
+            <div class="photo-wrapper">
+                <img src="AS9.jpg" alt="Захре 9 лет">
+            </div>
+            <h2>Девять лет талантов и увлечений</h2>
+            <p>Время, когда раскрываются настоящие таланты, характер и красота души. Желаю находить вдохновение в каждом мгновении и заниматься тем, от чего по-настоящему горят глаза!</p>
+        </div>
+
+        <!-- 10 ЛЕТ -->
+        <div class="card">
+            <div class="year-badge">10 лет</div>
+            <div class="photo-wrapper">
+                <img src="AS10.jpg" alt="Захре 10 лет">
+            </div>
+            <h2>Первый двузначный юбилей — 10 лет!</h2>
+            <p>Десять лет — целая глава тёплых воспоминаний! Пусть впереди тебя ждёт ещё больше ярких событий, верных подруг и побед, которыми можно гордиться!</p>
+        </div>
+
+           <!-- 11 ЛЕТ -->
+        <div class="card">
+            <div class="year-badge">11 лет</div>
+            <div class="photo-wrapper">
+                <img src="AS11.jpg" alt="Захре 11 лет">
+            </div>
+            <h2>Одиннадцать лет смелости и мечты</h2>
+            <p>Возраст, когда хочется покорять вершины и открывать в себе новые грани. Пусть любые преграды легко преодолеваются, а удача всегда идёт с тобой за руку!</p>
+        </div>
+
+        <!-- 12 ЛЕТ -->
+        <div class="card">
+            <div class="year-badge">12 лет</div>
+            <div class="photo-wrapper">
+                <img src="AS12.jpg" alt="Захре 12 лет">
+            </div>
+            <h2>Двенадцать лет новых идей</h2>
+            <p>Столько планов, красоты и энергии! Желаю тебе всегда оставаться такой же искренней, светлой и неповторимой, смело идти за своей мечтой и сиять!</p>
+        </div>
+
+        <!-- 13 ЛЕТ -->
+        <div class="card">
+            <div class="year-badge">13 лет</div>
+            <div class="photo-wrapper">
+                <img src="AS13.jpg" alt="Захре 13 лет">
+            </div>
+            <h2>Тринадцать лет — время быть собой</h2>
+            <p>Пора юности, ярких эмоций и поиска своего пути. Пусть внутренний голос всегда подсказывает верное направление, а рядом будут те, кто понимает тебя с полуслова!</p>
+        </div>
+
+        <!-- 14 ЛЕТ -->
+        <div class="card">
+            <div class="year-badge">14 лет</div>
+            <div class="photo-wrapper">
+                <img src="AS14.jpg" alt="Захре 14 лет">
+            </div>
+            <h2>Четырнадцать лет — шаг во взрослую жизнь</h2>
+            <p>Первый паспорт и первые по-настоящему взрослые решения! Желаю тебе мудрости, уверенности в своей красоте и силе, и огромного счастья на каждом повороте судьбы.</p>
+        </div>
+
+        <!-- 15 ЛЕТ -->
+        <div class="card">
+            <div class="year-badge">15 лет</div>
+            <div class="photo-wrapper">
+                <img src="AS15.jpg" alt="Захре 15 лет">
+            </div>
+            <h2>Прекрасные 15 лет! С Днём Рождения, Захра!</h2>
+            <p>Сегодня тебе 15 — время расцвета, грандиозных планов и самых красивых надежд! Пусть вся твоя жизнь будет наполнена любовью, гармонией, исполнением самых заветных желаний и бесконечным счастьем. Сияй и будь самой счастливой!</p>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>С любовью к 15-летию Захры 💖</p>
+    </footer>
+
+</body>
+</html>
